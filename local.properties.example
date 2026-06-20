@@ -1,0 +1,4 @@
+# 本地 SDK 路径配置
+# 根据你的实际情况修改
+# sdk.dir=/Users/yourname/Library/Android/sdk
+# sdk.dir=C:\\Users\\yourname\\AppData\\Local\\Android\\Sdk

@@ -1,0 +1,49 @@
+<resources>
+    <string name="app_name">速抢助手</string>
+
+    <!-- 无障碍服务 -->
+    <string name="accessibility_service_label">速抢助手 - 智能抢单服务</string>
+    <string name="accessibility_service_description">速抢助手通过无障碍服务监控货运App界面，自动识别优质订单并帮助司机快速抢单。所有操作均在本地完成，不会上传任何个人信息。</string>
+
+    <!-- 主界面 -->
+    <string name="service_status">服务状态</string>
+    <string name="service_running">运行中</string>
+    <string name="service_stopped">已停止</string>
+    <string name="start_service">启动抢单服务</string>
+    <string name="stop_service">停止抢单服务</string>
+    <string name="settings">设置</string>
+    <string name="about">关于</string>
+    <string name="grant_accessibility_permission">请先开启无障碍权限</string>
+    <string name="grant_overlay_permission">请先开启悬浮窗权限</string>
+
+    <!-- 抢单统计 -->
+    <string name="today_grabbed">今日已抢</string>
+    <string name="order_count">单</string>
+    <string name="success_rate">成功率</string>
+    <string name="total_orders">监控订单</string>
+
+    <!-- 设置 -->
+    <string name="filter_settings">筛选设置</string>
+    <string name="min_order_amount">最低订单金额</string>
+    <string name="max_pickup_distance">最远取货距离</string>
+    <string name="min_price_per_km">最低每公里单价</string>
+    <string name="auto_grab">自动抢单</string>
+    <string name="grab_delay">抢单延迟(毫秒)</string>
+    <string name="vibrate_on_grab">抢单成功震动</string>
+    <string name="target_app">目标应用</string>
+    <string name="target_app_hint">选择要监控的货运App</string>
+
+    <!-- 悬浮窗 -->
+    <string name="floating_window_title">速抢中</string>
+    <string name="watching">监控中...</string>
+    <string name="grabbing">正在抢单！</string>
+    <string name="grab_success">抢单成功！</string>
+    <string name="grab_failed">抢单失败</string>
+
+    <!-- 通用 -->
+    <string name="confirm">确定</string>
+    <string name="cancel">取消</string>
+    <string name="yuan">元</string>
+    <string name="km">公里</string>
+    <string name="percent">%</string>
+</resources>
