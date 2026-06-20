@@ -1,5 +1,7 @@
 package com.quickgrab.assistant.adapter
 
+import com.quickgrab.assistant.model.OrderInfo
+
 /**
  * App 适配器工厂
  * 根据包名获取对应的适配器

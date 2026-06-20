@@ -9,6 +9,8 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import com.quickgrab.assistant.adapter.AppAdapter
 import com.quickgrab.assistant.adapter.AppAdapterFactory
+import com.quickgrab.assistant.adapter.HuolalaAdapter
+import com.quickgrab.assistant.adapter.KuaigouAdapter
 import com.quickgrab.assistant.filter.OrderFilter
 import com.quickgrab.assistant.filter.OrderParser
 import com.quickgrab.assistant.model.FilterConfig
@@ -452,8 +454,8 @@ class GrabAccessibilityService : AccessibilityService() {
      */
     private fun updateAppAdapter(config: FilterConfig) {
         currentAdapter = when (config.targetAppType) {
-            "huolala" -> AppAdapterFactory.HuolalaAdapter()
-            "kuaigou" -> AppAdapterFactory.KuaigouAdapter()
+            "huolala" -> HuolalaAdapter()
+            "kuaigou" -> KuaigouAdapter()
             "auto" -> {
                 // 自动模式：如果有目标包名，根据包名选择
                 if (config.targetPackageName.isNotEmpty()) {

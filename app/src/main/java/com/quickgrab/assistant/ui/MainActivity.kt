@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package com.quickgrab.assistant.ui
 
 import android.content.Intent
