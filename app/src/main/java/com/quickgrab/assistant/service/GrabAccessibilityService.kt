@@ -2,6 +2,7 @@ package com.quickgrab.assistant.service
 
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -78,8 +79,8 @@ class GrabAccessibilityService : AccessibilityService() {
 
     private lateinit var prefManager: PrefManager
     private lateinit var orderParser: OrderParser
-    private lateinit var orderFilter: OrderFilter
-    private lateinit var filterConfig: FilterConfig
+    private var filterConfig: FilterConfig = FilterConfig()
+    private var orderFilter: OrderFilter = OrderFilter(filterConfig)
     private lateinit var statistics: GrabStatistics
     private lateinit var ttsManager: TtsManager
 
@@ -474,7 +475,11 @@ class GrabAccessibilityService : AccessibilityService() {
 
     private fun startFloatingWindow() {
         val intent = Intent(this, FloatingWindowService::class.java)
-        startService(intent)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            startForegroundService(intent)
+        } else {
+            startService(intent)
+        }
     }
 
     private fun stopFloatingWindow() {

@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.lifecycleScope
 import com.quickgrab.assistant.model.FilterConfig
 import com.quickgrab.assistant.util.PrefManager
 import kotlinx.coroutines.launch
@@ -167,6 +168,7 @@ class SettingsActivity : ComponentActivity() {
                     hint = "如：com.huolala.driver",
                     onValueChanged = { newValue ->
                         config = config.copy(targetPackageName = newValue)
+                        saveConfig(config)
                     }
                 )
 
@@ -179,6 +181,7 @@ class SettingsActivity : ComponentActivity() {
                     selectedType = config.targetAppType,
                     onTypeSelected = { type ->
                         config = config.copy(targetAppType = type)
+                        saveConfig(config)
                     }
                 )
 
@@ -200,6 +203,7 @@ class SettingsActivity : ComponentActivity() {
                     checked = config.ttsEnabled,
                     onCheckedChange = { newValue ->
                         config = config.copy(ttsEnabled = newValue)
+                        saveConfig(config)
                     }
                 )
 
@@ -212,6 +216,7 @@ class SettingsActivity : ComponentActivity() {
                     checked = config.ttsSpeakNewOrder,
                     onCheckedChange = { newValue ->
                         config = config.copy(ttsSpeakNewOrder = newValue)
+                        saveConfig(config)
                     }
                 )
 
@@ -224,6 +229,7 @@ class SettingsActivity : ComponentActivity() {
                     checked = config.ttsSpeakSuccess,
                     onCheckedChange = { newValue ->
                         config = config.copy(ttsSpeakSuccess = newValue)
+                        saveConfig(config)
                     }
                 )
 
@@ -254,9 +260,9 @@ class SettingsActivity : ComponentActivity() {
     }
 
     private fun saveConfig(config: FilterConfig) {
-        // 自动保存（防抖可以在这里加）
-        // 为了简单，直接保存
-        // 实际项目中建议用 debounce 优化
+        lifecycleScope.launch {
+            prefManager.saveFilterConfig(config)
+        }
     }
 
     // ========== 设置项组件 ==========

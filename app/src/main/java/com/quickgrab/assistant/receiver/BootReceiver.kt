@@ -3,6 +3,7 @@ package com.quickgrab.assistant.receiver
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.util.Log
 import com.quickgrab.assistant.service.FloatingWindowService
 import com.quickgrab.assistant.util.PrefManager
@@ -42,7 +43,11 @@ class BootReceiver : BroadcastReceiver() {
                         // 注意：无障碍服务需要用户手动开启，这里只启动悬浮窗提示
                         try {
                             val serviceIntent = Intent(context, FloatingWindowService::class.java)
-                            context.startService(serviceIntent)
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                context.startForegroundService(serviceIntent)
+                            } else {
+                                context.startService(serviceIntent)
+                            }
                             Log.d(TAG, "悬浮窗服务已启动")
                         } catch (e: Exception) {
                             Log.e(TAG, "启动服务失败: ${e.message}")

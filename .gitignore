@@ -25,8 +25,5 @@ captures/
 *.jks
 *.keystore
 
-# Gradle wrapper jar (optional, some repos prefer to include it)
-gradle/wrapper/gradle-wrapper.jar
-
 # Proguard
 proguard/
